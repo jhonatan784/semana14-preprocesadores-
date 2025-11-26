@@ -1,0 +1,86 @@
+extends layout.pug
+include mixins.pug
+
+//- VARIABLES
+block contenido
+  - var titulo = "M-Glicht Core"
+  - var subtitulo = "Tu mundo gamer en un solo lugar"
+  - var usuario = { nombre:"Carlos", nivel:42, rango:"Legendario", conectado:true }
+
+  - var juegosPopulares = []
+  - juegosPopulares.push("Eldoria Online")
+  - juegosPopulares.push("MechaWars Tactics")
+  - juegosPopulares.push("Dragon Soul IV")
+  - juegosPopulares.push("SpeedRacers 2077")
+
+  - var noticias = []
+  - noticias.push({ titulo:"Galaxy Fighters X llega por fin", desc:"El nuevo shooter espacial rompe récords.", img:"./imagenes/imagen1.webp" })
+  - noticias.push({ titulo:"Parche 2.0 disponible", desc:"Mejoras masivas en jugabilidad.", img:"./imagenes/imagen3.webp" })
+
+  - var review = { nombre:"Dragon Soul IV", graficos:9, jugabilidad:8, historia:10 }
+
+  - var lanzamientos = []
+  - lanzamientos.push({ juego:"CyberNight Zero", fecha:"15/12/2025", plataforma:"PC / PS5 / Xbox" })
+  - lanzamientos.push({ juego:"SkyRealms", fecha:"20/01/2026", plataforma:"PC / Switch" })
+
+  section#inicio
+    h2 Inicio
+    p Bienvenido a #{titulo}, la comunidad definitiva para gamers.
+    img(src=" ./imagenes/imagen.webp" alt="Banner M-Glicht Core")
+
+  section
+    h2 Datos del usuario
+    +datosUsuario(usuario)
+
+  aside
+    h2 Juegos Populares
+    ul
+      each juego in juegosPopulares
+        +juegoItem(juego)
+
+  section#noticias
+    h2 Noticias Recientes
+    each n in noticias
+      +noticia(n.titulo, n.desc, n.img)
+
+  section#reviews
+    h2 Review Destacada
+    article
+      h3= review.nombre
+      p Un RPG épico con cientos de horas de contenido.
+      ul
+        li Gráficos: #{review.graficos}/10
+        li Jugabilidad: #{review.jugabilidad}/10
+        li Historia: #{review.historia}/10
+      - var promedio = (review.graficos + review.jugabilidad + review.historia) / 3
+      if promedio >= 9
+        p Calificación final: Excelente ⭐
+      else if promedio >= 7
+        p Calificación final: Muy buena ✔
+      else if promedio >= 5
+        p Calificación final: Regular ⚠
+      else
+        p Calificación final: Deficiente ✖
+
+  section
+    h2 Calendario de Lanzamientos
+    table(border="1")
+      thead
+        tr
+          th Juego
+          th Fecha
+          th Plataforma
+      tbody
+        each l in lanzamientos
+          +filaLanzamiento(l.juego, l.fecha, l.plataforma)
+
+  section#contacto
+    h2 Contáctanos
+    form(action="/enviar" method="POST")
+      label(for="nombre") Nombre:
+      input(type="text" id="nombre" name="nombre" required)
+      label(for="email") Email:
+      input(type="email" id="email" name="email" required)
+      label(for="mensaje") Mensaje:
+      textarea(id="mensaje" name="mensaje")
+      button(type="submit") Enviar

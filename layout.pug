@@ -1,0 +1,25 @@
+doctype html
+html(lang="es")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    link(rel="stylesheet" href="css/style.css")
+    title #{titulo} - Videojuegos
+  body
+    header
+      h1 #{titulo}
+      p #{subtitulo}
+
+      nav
+        ul
+          li: a(href="#inicio") Inicio
+          li: a(href="#noticias") Noticias
+          li: a(href="#reviews") Reviews
+          li: a(href="#contacto") Contacto
+
+    main
+      block contenido
+
+    footer
+      p © 2025 #{titulo} — Todos los derechos reservados.
+      a(href="#inicio") Volver arriba

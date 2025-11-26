@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title> - Videojuegos</title>
+  </head>
+  <body>
+    <header>
+      <h1></h1>
+      <p></p>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#noticias">Noticias</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section id="inicio">
+        <h2>Inicio</h2>
+        <p>Bienvenido a M-Glicht Core, la comunidad definitiva para gamers.</p><img src=" ./imagenes/imagen.webp" alt="Banner M-Glicht Core">
+      </section>
+      <section>
+        <h2>Datos del usuario</h2>
+        <p>Nombre: Carlos</p>
+        <p>Nivel: 42</p>
+        <p>Rango: Legendario</p>
+        <p>Estado: Conectado ✔</p>
+      </section>
+      <aside>
+        <h2>Juegos Populares</h2>
+        <ul>
+          <li>Eldoria Online</li>
+          <li>MechaWars Tactics</li>
+          <li>Dragon Soul IV</li>
+          <li>SpeedRacers 2077</li>
+        </ul>
+      </aside>
+      <section id="noticias">
+        <h2>Noticias Recientes</h2>
+        <article>
+          <h3>Galaxy Fighters X llega por fin</h3>
+          <p>El nuevo shooter espacial rompe récords.</p><img src="./imagenes/imagen1.webp" alt="Galaxy Fighters X llega por fin"/><a href="#">Leer más</a>
+        </article>
+        <article>
+          <h3>Parche 2.0 disponible</h3>
+          <p>Mejoras masivas en jugabilidad.</p><img src="./imagenes/imagen3.webp" alt="Parche 2.0 disponible"/><a href="#">Leer más</a>
+        </article>
+      </section>
+      <section id="reviews">
+        <h2>Review Destacada</h2>
+        <article>
+          <h3>Dragon Soul IV</h3>
+          <p>Un RPG épico con cientos de horas de contenido.</p>
+          <ul>
+            <li>Gráficos: 9/10</li>
+            <li>Jugabilidad: 8/10</li>
+            <li>Historia: 10/10</li>
+          </ul>
+          <p>Calificación final: Excelente ⭐</p>
+        </article>
+      </section>
+      <section>
+        <h2>Calendario de Lanzamientos</h2>
+        <table border="1">
+          <thead>
+            <tr>
+              <th>Juego</th>
+              <th>Fecha</th>
+              <th>Plataforma</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CyberNight Zero</td>
+              <td>15/12/2025</td>
+              <td>PC / PS5 / Xbox</td>
+            </tr>
+            <tr>
+              <td>SkyRealms</td>
+              <td>20/01/2026</td>
+              <td>PC / Switch</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="contacto">
+        <h2>Contáctanos</h2>
+        <form action="/enviar" method="POST">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre" required>
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje"></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>© 2025 M-Glicht Core — Todos los derechos reservados.</p><a href="#inicio">Volver arriba</a>
+    </footer>
+  </body>
+</html>

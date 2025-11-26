@@ -1,0 +1,24 @@
+mixin noticia(titulo, desc, img)
+  article
+    h3= titulo
+    p= desc
+    img(src=img alt=titulo)
+    a(href="#") Leer más
+
+mixin juegoItem(nombre)
+  li= nombre
+
+mixin datosUsuario(usuario)
+  p Nombre: #{usuario.nombre}
+  p Nivel: #{usuario.nivel}
+  p Rango: #{usuario.rango}
+  if usuario.conectado
+    p Estado: Conectado ✔
+  else
+    p Estado: Desconectado ✖
+
+mixin filaLanzamiento(juego, fecha, plataforma)
+  tr
+    td= juego
+    td= fecha
+    td= plataforma
